@@ -87,12 +87,15 @@ public final class LocaleList extends AbstractList<Locale>
     @Override
     public LocaleList subList(final int from,
                               final int to) {
-        return 0 == from && this.size() == to ?
-            this :
-            this.replaceLocales(
-                this.list.subList(
-                    from,
-                    to
+        return (LocaleList)
+            this.subListMaybeSame(
+                from,
+                to,
+                () -> this.replaceLocales(
+                    this.list.subList(
+                        from,
+                        to
+                    )
                 )
             );
     }
