@@ -209,7 +209,7 @@ public final class LocaleListTest implements ImmutableListTesting<LocaleList, Lo
     }
 
     @Override
-    public LocaleList createHasCsvStringListTsvStringList() {
+    public LocaleList createHasCsvStringListPipeStringListSemiColonStringListTsvStringList() {
         return this.createList();
     }
 
