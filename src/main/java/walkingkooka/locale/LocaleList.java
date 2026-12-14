@@ -18,7 +18,7 @@
 package walkingkooka.locale;
 
 import walkingkooka.collect.list.CsvStringList;
-import walkingkooka.collect.list.HasCsvStringListTsvStringList;
+import walkingkooka.collect.list.HasCsvStringListPipeStringListSemiColonStringListTsvStringList;
 import walkingkooka.collect.list.ImmutableListDefaults;
 import walkingkooka.collect.list.Lists;
 import walkingkooka.collect.list.StringLikeList;
@@ -36,7 +36,7 @@ import java.util.stream.Collectors;
  */
 public final class LocaleList extends AbstractList<Locale>
     implements ImmutableListDefaults<LocaleList, Locale>,
-    HasCsvStringListTsvStringList {
+    HasCsvStringListPipeStringListSemiColonStringListTsvStringList {
 
     public final static LocaleList EMPTY = new LocaleList(Lists.empty());
 
