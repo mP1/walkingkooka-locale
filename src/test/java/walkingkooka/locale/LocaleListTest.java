@@ -33,7 +33,7 @@ import static org.junit.jupiter.api.Assertions.assertThrows;
 
 public final class LocaleListTest implements ImmutableListTesting<LocaleList, Locale>,
     HasLocaleTesting,
-    HasCsvStringListPipeStringListSemiColonStringListTsvStringListTesting2<LocaleList>,
+    HasCsvStringListPipeStringListSemiColonStringListTsvStringListTesting2<LocaleList, Locale>,
     HashCodeEqualsDefinedTesting2<LocaleList>,
     LocaleContextTesting {
 
