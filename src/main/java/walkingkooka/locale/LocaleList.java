@@ -17,7 +17,8 @@
 
 package walkingkooka.locale;
 
-import walkingkooka.collect.list.CsvStringList;
+import walkingkooka.collect.list.DelimiterSeparatedValuesKind;
+import walkingkooka.collect.list.DelimiterStringList;
 import walkingkooka.collect.list.HasCsvStringListPipeStringListSemiColonStringListTsvStringList;
 import walkingkooka.collect.list.ImmutableListDefaults;
 import walkingkooka.collect.list.Lists;
@@ -113,15 +114,20 @@ public final class LocaleList extends AbstractList<Locale>
 
     private final List<Locale> list;
 
-    // HasCsvStringList.................................................................................................
+    // HasCsvStringListPipeStringListSemiColonStringListTsvStringList...................................................
 
     @Override
-    public CsvStringList csvStringList() {
-        return CsvStringList.makeCsvStringList(
-            this.list,
-            (Locale locale) -> null == locale ?
-                "" :
-                locale.toLanguageTag()
-        );
+    public <T extends DelimiterStringList> T toDelimiterStringList(final DelimiterSeparatedValuesKind<T> delimiterSeparatedValuesKind) {
+        Objects.requireNonNull(delimiterSeparatedValuesKind, "delimiterSeparatedValuesKind");
+
+        return (T) delimiterSeparatedValuesKind.empty()
+            .setElements(
+                this.stream()
+                    .map(
+                        (Locale locale) -> null == locale ?
+                            "" :
+                            locale.toLanguageTag()
+                    ).collect(Collectors.toList())
+            );
     }
 }

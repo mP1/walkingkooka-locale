@@ -234,6 +234,30 @@ public final class LocaleListTest implements ImmutableListTesting<LocaleList, Lo
         );
     }
 
+    // HasPipeStringList................................................................................................
+
+    @Test
+    public void testPipeStringList() {
+        this.pipeStringListAndCheck(
+            LocaleList.EMPTY.concat(LOCALE)
+                .concat(null)
+                .concat(DIFFERENT_LOCALE),
+            "en-AU||en-NZ"
+        );
+    }
+
+    // HasSemiColonStringList...........................................................................................
+
+    @Test
+    public void testSemiColonStringList() {
+        this.semiColonStringListAndCheck(
+            LocaleList.EMPTY.concat(LOCALE)
+                .concat(null)
+                .concat(DIFFERENT_LOCALE),
+            "en-AU;;en-NZ"
+        );
+    }
+
     // HasTsvStringList.................................................................................................
 
     @Test
