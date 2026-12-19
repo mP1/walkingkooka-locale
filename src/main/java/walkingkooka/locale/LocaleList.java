@@ -36,7 +36,7 @@ import java.util.stream.Collectors;
  */
 public final class LocaleList extends AbstractList<Locale>
     implements ImmutableListDefaults<LocaleList, Locale>,
-    HasCsvStringListPipeStringListSemiColonStringListTsvStringList<Locale> {
+    HasCsvStringListPipeStringListSemiColonStringListTsvStringList {
 
     public final static LocaleList EMPTY = new LocaleList(Lists.empty());
 
